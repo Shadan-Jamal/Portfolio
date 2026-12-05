@@ -18,8 +18,10 @@ import {
   LuSparkles,
   LuUser,
 } from "react-icons/lu"
+
+import { BiLogoGoLang } from "react-icons/bi";
+
 import {
-  SiAstro,
   SiBun,
   SiCanvas,
   SiCss,
@@ -32,12 +34,18 @@ import {
   SiNodedotjs,
   SiPostgresql,
   SiReact,
-  SiRust,
   SiSqlite,
   SiTypescript,
   SiVite,
-  SiWebgl,
+  SiHtmx,
+  SiExpress,
+  SiSocketdotio,
+  SiMongodb,
+  SiOllama,
+  SiPython,
+  SiFastapi
 } from "react-icons/si"
+import { RiNextjsFill, RiTailwindCssFill } from "react-icons/ri";
 
 type MarkProps = SVGProps<SVGSVGElement> & { icon: IconType }
 
@@ -71,21 +79,22 @@ const stackIcons: Record<string, IconType> = {
   typescript: SiTypescript,
   javascript: SiJavascript,
   react: SiReact,
-  astro: SiAstro,
+  nextjs: RiNextjsFill,
+  tailwindcss: RiTailwindCssFill,
+  mongodb: SiMongodb,
+  socketio: SiSocketdotio,
+  ollama: SiOllama,
+  go: BiLogoGoLang,
+  python: SiPython,
+  fastapi: SiFastapi,
   node: SiNodedotjs,
-  postgres: SiPostgresql,
-  rust: SiRust,
-  webgl: SiWebgl,
-  css: SiCss,
   sql: LuDatabase,
   git: SiGit,
-  linux: SiLinux,
-  figma: SiFigma,
   bun: SiBun,
-  canvas: SiCanvas,
   vite: SiVite,
   sqlite: SiSqlite,
-  "web audio": LuAudioLines,
+  htmx: SiHtmx,
+  expressjs: SiExpress,
   motion: SiFramer,
   accessibility: LuAccessibility,
   "design systems": LuLayoutGrid,

@@ -6,30 +6,29 @@ import type { TreeViewElement } from "@/components/ui/file-tree"
  */
 
 export const profile = {
-  name: "Alex Rivera",
-  handle: "alex",
-  role: "design engineer",
+  name: "Shadan Jamal",
+  handle: "shadan",
+  role: "Software Developer",
   location: "working remotely",
-  email: "alex.rivera@example.com",
+  email: "shadanj05@gmail.com",
   tagline:
-    "I design and build interfaces that feel calm in the hand, and quick when the day gets busy.",
-  roles: ["design engineer", "product designer", "interface maker"],
+    "I build stuff.",
+  roles: ["Frontend Developer", "Fullstack Developer"],
   stats: [
-    { label: "years", value: 6 },
-    { label: "projects", value: 18 },
-    { label: "talks", value: 4 },
+    { label: "experience", value: 1 },
+    { label: "projects", value: 4 },
   ],
 }
 
 export const stack = [
   "TypeScript",
-  "React",
-  "Astro",
-  "Node",
-  "Postgres",
-  "Rust",
-  "WebGL",
-  "CSS",
+  "NextJS",
+  "ExpressJS",
+  "Python",
+  "FastAPI",
+  "Go",
+  "MongoDB",
+  "Git",
 ]
 
 export type Role = {
@@ -87,37 +86,42 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "proj-orbit",
-    file: "Orbit Desk",
-    name: "Orbit Desk",
-    year: "2025",
-    status: "in progress",
+    id: "proj-snippd",
+    file: "Snippd",
+    name: "Snippd",
+    year: "2026",
+    status: "Finished",
+    image: "/snippd-image.png",
     summary:
-      "A scheduling desk for small teams. Days are a grid, meetings are blocks you can throw.",
-    stack: ["TypeScript", "React", "Postgres"],
+      `A local-only snippet library for the terminal. Search it, then open the result in your preferred editor — with your keybindings, syntax, and lint.`,
+    stack: ["TypeScript", "SQLite", "Commander.js", "htmx", "Expressjs", "Ollama"],
     featured: true,
-    href: "https://example.com/orbit",
+    href: "https://snippd-cli.vercel.app",
   },
   {
-    id: "proj-cassette",
-    file: "Cassette",
-    name: "Cassette",
+    id: "proj-care",
+    file: "Care",
+    name: "Care",
+    year: "2025",
+    status: "Finished",
+    image: "/care-image.png",
+    featured: true,
+    summary:
+    "A comprehensive mental health support platform built for providing accessible mental health services and resources to students.",
+    stack: ["NextJS", "NextAuth", "SocketIO", "MongoDB","TailwindCSS", "Framer Motion"],
+    href: "https://care-scc.vercel.app",
+  },
+  {
+    id: "proj-movie",
+    file: "Movie Recommendation",
+    name: "Movie Recommendation",
     year: "2024",
-    status: "shipped",
+    image: "/movie-image.png",
+    status: "Finished",
+    featured: true,
     summary:
-      "A listening room in the browser. Drop in a song and the artwork moves with it.",
-    stack: ["Web Audio", "Canvas", "Vite"],
-    href: "https://example.com/cassette",
-  },
-  {
-    id: "proj-signal",
-    file: "Signal Board",
-    name: "Signal Board",
-    year: "2023",
-    status: "shipped",
-    summary:
-      "A status page written in plain language, so people can see what is happening without decoding a chart.",
-    stack: ["Astro", "SQLite"],
+      "Find your favorite movies by either describing key details or describing your feelings",
+    stack: ["React","Typescript", "Pinecone", "Vector Embeddings", "ExpressJS"],
     href: "https://example.com/signal",
   },
 ]
@@ -139,63 +143,49 @@ export type Achievement = {
   title: string
   year: string
   detail: string
-  /** Replace the file in public/achievements, or point this at your own image. */
-  image: string
 }
 
 export const achievements: Achievement[] = [
   {
     id: "ach-1",
-    title: "Achievement title",
+    title: "Acharya Institute of Graduate Studies",
     year: "2025",
-    detail: "Replace this note with what the picture is about.",
-    image: "/achievements/01.svg",
+    detail: "Secured the 1st prize along with my teammate in an inter-collegiate fest in the coding and debugging event held in Acharya Institute, Bangalore. Through hardwork, our college also won the overall championship for the entire fest.",
   },
   {
     id: "ach-2",
-    title: "Achievement title",
+    title: "Christ(Deemed to be University)",
     year: "2024",
-    detail: "Replace this note with what the picture is about.",
-    image: "/achievements/02.svg",
+    detail: "Secured the 1st prize along with my teammate in an inter-collegiate fest in the coding and debugging competition held in Christ University(Central Campus), Bangalore.",
   },
   {
     id: "ach-3",
-    title: "Achievement title",
+    title: "St. Claret College",
     year: "2024",
-    detail: "Replace this note with what the picture is about.",
-    image: "/achievements/03.svg",
+    detail: "Secured the 2nd prize in the intra-departmental fest, Inspire, held in our college in the coding and debugging competition.",
   },
   {
     id: "ach-4",
-    title: "Achievement title",
+    title: "Jyoti Nivas College, Autonomous",
     year: "2023",
-    detail: "Replace this note with what the picture is about.",
-    image: "/achievements/04.svg",
+    detail: "Secured the 2nd prize along with my teammate in an inter-collegiate fest in the coding and debugging competition held in Jyoti Nivas College(Autonomous), Bangalore.",
   },
   {
     id: "ach-5",
-    title: "Achievement title",
+    title: "Ramaiah Institute of Technology",
     year: "2022",
-    detail: "Replace this note with what the picture is about.",
-    image: "/achievements/05.svg",
-  },
-  {
-    id: "ach-6",
-    title: "Achievement title",
-    year: "2021",
-    detail: "Replace this note with what the picture is about.",
-    image: "/achievements/06.svg",
+    detail: "Secured the 1st prize in an inter-collegiate fest in the Web Development competition held in Ramaiah Institute,Bangalore. Our college won in multiple events, therefore winning the overall UG championship trophy.",
   },
 ]
 
 export const socials = [
-  { id: "gh", label: "GitHub", name: "GitHub", href: "https://github.com" },
-  { id: "in", label: "LinkedIn", name: "LinkedIn", href: "https://www.linkedin.com" },
+  { id: "gh", label: "GitHub", name: "GitHub", href: "https://github.com/Shadan-Jamal" },
+  { id: "in", label: "LinkedIn", name: "LinkedIn", href: "https://www.linkedin.com/in/shadan-jamal-99696824b/" },
   {
     id: "mail",
     label: "Email",
     name: "Email",
-    href: "mailto:alex.rivera@example.com",
+    href: "mailto:shadanj05@gmail.com",
   },
 ]
 
@@ -214,7 +204,7 @@ export const tree: TreeViewElement[] = [
       },
       {
         id: "projects",
-        name: "Selected",
+        name: "Projects",
         type: "folder",
         children: projects.map((project) => ({
           id: project.id,

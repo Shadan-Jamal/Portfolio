@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react"
+import { type ReactNode } from "react"
 import { motion } from "motion/react"
 
 import { BorderBeam } from "@/components/ui/border-beam"
@@ -26,7 +26,6 @@ import {
   skills,
   socials,
   stack,
-  type Achievement,
   type Project,
   type Role,
 } from "@/data/portfolio"
@@ -120,7 +119,7 @@ function ReadmeView() {
             key={item}
             className="text-muted-foreground flex items-center gap-2 px-4 text-sm"
           >
-            <StackIcon name={item} className="size-4" />
+            <StackIcon name={item} className="size-10" />
             {item}
           </span>
         ))}
@@ -131,8 +130,7 @@ function ReadmeView() {
           A short stand-in, until the real story is ready.
         </h2>
         <p>
-          {profile.name} is a {profile.role}, {profile.location}. The sentences
-          here are temporary so the page has a voice while the layout settles.
+          {profile.name} is a {profile.role}, {profile.location}.
         </p>
         <p>
           The work usually lives where a product meets the people using it:
@@ -153,17 +151,14 @@ function ReadmeView() {
         >
           <TerminalLine>{`Hello, I'm ${profile.name}.`}</TerminalLine>
           <AnimatedSpan className="text-muted-foreground">
-            {`A ${profile.role}, for now a placeholder.`}
+            {`A ${profile.role}`}
           </AnimatedSpan>
           <TerminalLine>{profile.email}</TerminalLine>
-          <AnimatedSpan>
-            The links below are stand-ins until the real ones arrive.
-          </AnimatedSpan>
         </Terminal>
         <Dock
           direction="middle"
-          iconSize={46}
-          iconMagnification={58}
+          iconSize={45}
+          iconMagnification={60}
           className="border-border bg-card/80 mt-0 rounded-full"
         >
           {socials.map((social) => (
@@ -175,7 +170,7 @@ function ReadmeView() {
                 aria-label={social.name}
                 className="text-foreground"
               >
-                <SocialIcon id={social.id} className="size-8" />
+                <SocialIcon id={social.id} className="size-7" />
               </a>
             </DockIcon>
           ))}
@@ -256,16 +251,16 @@ function ProjectRow({ project, onOpen }: { project: Project; onOpen?: Open }) {
       <motion.figure
         {...enter}
         transition={{ duration: 0.7, ease: "easeOut" }}
-        className="border-border relative overflow-hidden rounded-2xl border"
+        className="border-border relative overflow-hidden rounded-lg border"
       >
         {project.image ? (
           <img
             src={project.image}
             alt=""
-            className="aspect-[4/3] h-full w-full object-cover"
+            className="aspect-4/3 h-full w-full object-contain bg-accent/30"
           />
         ) : (
-          <div className="bg-muted text-muted-foreground flex aspect-[4/3] items-center justify-center text-sm">
+          <div className="bg-muted text-muted-foreground flex aspect-4/3 items-center justify-center text-sm">
             Picture
           </div>
         )}
@@ -323,6 +318,14 @@ function ProjectRow({ project, onOpen }: { project: Project; onOpen?: Open }) {
                 </li>
               ))}
             </ul>
+            <a
+              className="text-primary w-fit text-sm underline decoration-primary/30 underline-offset-4"
+              href={project.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Visit {project.name}
+            </a>
           </div>
         </MagicCard>
       </motion.div>
@@ -426,123 +429,27 @@ function NowView() {
   )
 }
 
-function shiftBy<T>(items: T[], amount: number) {
-  const index = amount % items.length
-  return [...items.slice(index), ...items.slice(0, index)]
-}
-
-function AchievementColumn({
-  items,
-  duration,
-  reverse = false,
-  className = "",
-  onOpen,
-}: {
-  items: Achievement[]
-  duration: string
-  reverse?: boolean
-  className?: string
-  onOpen: (item: Achievement) => void
-}) {
-  return (
-    <Marquee
-      vertical
-      reverse={reverse}
-      pauseOnHover
-      repeat={2}
-      className={`h-full p-0 [--gap:0.75rem] ${duration} ${className}`}
-    >
-      {items.map((item) => (
-        <button
-          key={item.id}
-          type="button"
-          onClick={() => onOpen(item)}
-          className="border-border block w-full overflow-hidden rounded-2xl border"
-        >
-          <img
-            src={item.image}
-            alt={item.title}
-            className="aspect-[3/4] w-full object-cover"
-          />
-        </button>
-      ))}
-    </Marquee>
-  )
-}
-
 function AchievementsView() {
-  const [open, setOpen] = useState<Achievement | null>(null)
-
-  useEffect(() => {
-    if (!open) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(null)
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [open])
-
   return (
     <Buffer wide>
       <SectionLabel>Achievements</SectionLabel>
-      <h2 className="font-heading text-4xl font-light">A wall of moments</h2>
-      <Comment>The pictures and notes are placeholders. Click one to read it.</Comment>
-      <div className="grid h-[68vh] grid-cols-2 gap-3 overflow-hidden sm:grid-cols-3">
-        <AchievementColumn
-          items={achievements}
-          duration="[--duration:58s]"
-          onOpen={setOpen}
-        />
-        <AchievementColumn
-          items={shiftBy(achievements, 2)}
-          duration="[--duration:72s]"
-          reverse
-          onOpen={setOpen}
-        />
-        <AchievementColumn
-          items={shiftBy(achievements, 4)}
-          duration="[--duration:64s]"
-          className="hidden sm:flex"
-          onOpen={setOpen}
-        />
-      </div>
-
-      {open ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/70 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="achievement-title"
-          onClick={() => setOpen(null)}
-        >
-          <div
-            className="bg-background grid max-h-[90vh] w-full max-w-4xl overflow-auto rounded-2xl md:grid-cols-[1.1fr_0.9fr]"
-            onClick={(event) => event.stopPropagation()}
+      <h2 className="font-heading text-4xl font-light">Competition highlights</h2>
+      <AnimatedList delay={350} className="items-stretch">
+        {achievements.map((achievement) => (
+          <article
+            key={achievement.id}
+            className="border-border bg-card w-full rounded-2xl border px-5 py-5"
           >
-            <img
-              src={open.image}
-              alt=""
-              className="h-72 w-full object-cover md:h-full"
-            />
-            <div className="flex flex-col gap-4 p-6 md:p-8">
-              <p className="text-primary text-xs tracking-[0.18em] uppercase">
-                {open.year}
-              </p>
-              <h3 id="achievement-title" className="font-heading text-4xl font-light">
-                {open.title}
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">{open.detail}</p>
-              <button
-                type="button"
-                className="text-primary mt-auto w-fit text-sm underline underline-offset-4"
-                onClick={() => setOpen(null)}
-              >
-                Close
-              </button>
+            <div className="flex items-baseline justify-between gap-3">
+              <h3 className="font-heading text-xl font-light">{achievement.title}</h3>
+              <p className="text-muted-foreground shrink-0 text-xs">{achievement.year}</p>
             </div>
-          </div>
-        </div>
-      ) : null}
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+              {achievement.detail}
+            </p>
+          </article>
+        ))}
+      </AnimatedList>
     </Buffer>
   )
 }
