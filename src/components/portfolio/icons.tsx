@@ -3,7 +3,6 @@ import type { IconType } from "react-icons"
 import { FaLinkedin } from "react-icons/fa"
 import {
   LuAccessibility,
-  LuAudioLines,
   LuAward,
   LuBox,
   LuBriefcase,
@@ -17,22 +16,18 @@ import {
   LuMail,
   LuSparkles,
   LuUser,
+  LuGamepad2
 } from "react-icons/lu"
 
 import { BiLogoGoLang } from "react-icons/bi";
 
 import {
   SiBun,
-  SiCanvas,
-  SiCss,
-  SiFigma,
   SiFramer,
   SiGit,
   SiGithub,
   SiJavascript,
-  SiLinux,
   SiNodedotjs,
-  SiPostgresql,
   SiReact,
   SiSqlite,
   SiTypescript,
@@ -59,6 +54,7 @@ const nodeIcons: Record<string, IconType> = {
   experience: LuBriefcase,
   projects: LuLayers,
   skills: LuSparkles,
+  play: LuGamepad2,
   now: LuClock,
   achievements: LuAward,
 }

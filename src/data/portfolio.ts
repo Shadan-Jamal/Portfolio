@@ -12,7 +12,7 @@ export const profile = {
   location: "working remotely",
   email: "shadanj05@gmail.com",
   tagline:
-    "I build stuff.",
+    "Building.",
   roles: ["Frontend Developer", "Fullstack Developer"],
   stats: [
     { label: "experience", value: 1 },
@@ -45,27 +45,27 @@ export const roles: Role[] = [
   {
     id: "exp-abai",
     file: "AutobotAI",
-    org: "Northwind Labs",
-    title: "Senior design engineer",
-    when: "2024 — now",
-    summary: "Led the console used by operators to watch a fleet of sensors.",
+    org: "AutobotAI",
+    title: "Fullstack Developer",
+    when: "2025 — now",
+    summary: "Worked on multiple production ready Frontend and Backend features along with occasional client meeting to honor commitments on a first-hand basis.",
     notes: [
-      "Rebuilt the live map so 2k markers stay at 60fps.",
-      "Designed a keyboard-first command palette the night shift actually uses.",
-      "Cut dashboard load from 4.8s to 900ms.",
+      "Designed an end-to-end dashboard renderer for a global orchestrator agent using <bold>Vega-Lite.</bold>.",
+      "Modified a legacy node to add bilateral branching in workflows.",
+      "Utilized MongoDB's aggregation pipelines to optimise saving a bot's metadata.",
     ],
   },
   {
     id: "exp-scc",
     file: "St. Claret College",
-    org: "Lumen Transit",
-    title: "Product engineer",
-    when: "2021 — 2024",
-    summary: "Shipped the rider and dispatcher apps for a regional transit tool.",
+    org: "St. Claret College",
+    title: "Fullstack Developer",
+    when: "2025 (3 months)",
+    summary: "Collaborated with a team of 4 to build a fullstack platform for college's psychology department.",
     notes: [
-      "Owned the trip-planning UI from sketch to production.",
-      "Introduced a shared design token pipeline across web and kiosk.",
-      "Mentored two juniors through their first production releases.",
+      "Designed the platform's UI using NextJS and Framer Motion.",
+      "Used Socket.IO to design low-latency chat system.",
+      "Utilized NextAuth for email/password authentication along with using Nodemailer for OTP based MFA.",
     ],
   },
 ]
@@ -80,7 +80,6 @@ export type Project = {
   stack: string[]
   featured?: boolean
   href: string
-  /** Drop a picture path here, for example "/projects/orbit.jpg". */
   image?: string
 }
 
@@ -121,8 +120,8 @@ export const projects: Project[] = [
     featured: true,
     summary:
       "Find your favorite movies by either describing key details or describing your feelings",
-    stack: ["React","Typescript", "Pinecone", "Vector Embeddings", "ExpressJS"],
-    href: "https://example.com/signal",
+    stack: ["React","Typescript", "Pinecone", "Vector Search", "ExpressJS"],
+    href: "https://movie-recommendation-frontend-three.vercel.app/",
   },
 ]
 
@@ -212,7 +211,7 @@ export const tree: TreeViewElement[] = [
         })),
       },
       { id: "achievements", name: "Achievements" },
-      { id: "skills", name: "Practice" },
+      { id: "play", name: "Play" },
       { id: "now", name: "Lately" },
     ],
   },

@@ -23,12 +23,12 @@ import {
   profile,
   projects,
   roles,
-  skills,
   socials,
   stack,
   type Project,
   type Role,
 } from "@/data/portfolio"
+import GameView from "./game/GameView"
 
 type Open = (id: string) => void
 
@@ -41,8 +41,8 @@ function Buffer({
 }) {
   return (
     <div
-      className={`mx-auto flex w-full flex-col gap-8 px-4 py-6 md:px-8 md:py-8 ${
-        wide ? "max-w-5xl" : "max-w-3xl"
+      className={`mx-auto flex w-full flex-col gap-3 px-4 py-6 md:px-8 ${
+        wide ? "max-w-7xl" : "max-w-3xl"
       }`}
     >
       {children}
@@ -127,19 +127,17 @@ function ReadmeView() {
 
       <div className="max-w-xl space-y-4 text-base leading-7">
         <h2 className="font-heading text-4xl leading-tight font-light">
-          A short stand-in, until the real story is ready.
+          Hi, I'm Shadan.
         </h2>
         <p>
-          {profile.name} is a {profile.role}, {profile.location}.
+          I'm a {profile.role}, {profile.location}.
         </p>
         <p>
-          The work usually lives where a product meets the people using it:
-          planning tools, live views, and the small gestures someone repeats
-          all day. Clarity first, then a little warmth.
+          I've been working professionally for more than a year. Mainly developing fullstack applications using 
+          languages like Javascript and Python, and frameworks like NextJS, ExpressJS, FastAPI, MongoDB, and many more.
         </p>
         <p>
-          Away from the desk: long walks, printed matter, and the occasional
-          old interface that still feels considered.
+          Keen eye for design and striving for completion is what drives me.
         </p>
       </div>
 
@@ -182,7 +180,7 @@ function ReadmeView() {
 
 function RoleCard({ role, onOpen }: { role: Role; onOpen?: Open }) {
   const body = (
-    <div className="border-border bg-card w-full rounded-2xl border px-4 py-4 text-left">
+    <div className="border-border bg-card w-full rounded-2xl border px-4 py-4 text-left cursor-pointer">
       <div className="flex items-baseline justify-between gap-3">
         <p className="font-heading text-xl font-light">{role.org}</p>
         <p className="text-muted-foreground text-xs">{role.when}</p>
@@ -369,45 +367,17 @@ function ProjectFile({ id }: { id: string }) {
   )
 }
 
-const skillGroups = [
-  { title: "Languages", items: skills.languages },
-  { title: "Interfaces", items: skills.interface },
-  { title: "Everyday", items: skills.tools },
-]
-
-function SkillsView() {
+function PlayView() {
   return (
-    <Buffer>
-      <SectionLabel>Practice</SectionLabel>
-      <h2 className="font-heading text-4xl font-light">What I reach for</h2>
-      <div className="grid gap-6 sm:grid-cols-3">
-        {skillGroups.map((group) => (
-          <div key={group.title}>
-            <p className="text-primary text-sm">{group.title}</p>
-            <ul className="mt-3 space-y-2 text-sm">
-              {group.items.map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <StackIcon name={item} className="text-primary size-4" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+    <Buffer wide={true}>
+      <SectionLabel>Game</SectionLabel>
+      <h2 className="font-heading text-4xl font-light">Block Breakers</h2>
+      <p className="mt-3 text-muted-foreground text-xs">
+        A and D move the paddle. Pause and Reset sit under the board.
+       </p>
+      <div className="mx-auto mt-6 border-border border max-w-4xl p-1">
+        <GameView />
       </div>
-      <Marquee reverse pauseOnHover className="[--duration:36s]">
-        {Object.values(skills)
-          .flat()
-          .map((item) => (
-            <span
-              key={item}
-              className="text-muted-foreground flex items-center gap-2 px-4 text-sm"
-            >
-              <StackIcon name={item} className="size-4" />
-              {item}
-            </span>
-          ))}
-      </Marquee>
     </Buffer>
   )
 }
@@ -485,7 +455,7 @@ export function FileView({ id, onOpen }: { id: string; onOpen: Open }) {
   if (id === "experience") return <ExperienceFolder onOpen={onOpen} />
   if (id === "projects") return <ProjectsFolder onOpen={onOpen} />
   if (id === "achievements") return <AchievementsView />
-  if (id === "skills") return <SkillsView />
+  if (id === "play") return <PlayView />
   if (id === "now") return <NowView />
   if (id.startsWith("exp-")) return <ExperienceFile id={id} />
   if (id.startsWith("proj-")) return <ProjectFile id={id} />
