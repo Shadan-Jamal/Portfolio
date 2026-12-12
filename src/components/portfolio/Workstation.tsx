@@ -88,6 +88,14 @@ export default function Workstation() {
             </p>
             <p className="text-muted-foreground mt-1 text-xs">{profile.role}</p>
           </div>
+          <a
+            href="/Shadan_Jamal_Resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="border-border text-foreground hover:bg-muted shrink-0 rounded-full border px-3 py-1 text-xs"
+          >
+            Resume
+          </a>
           <div className="ml-auto flex items-center gap-3">
             <p className="text-muted-foreground hidden text-xs sm:block">
               {profile.location}

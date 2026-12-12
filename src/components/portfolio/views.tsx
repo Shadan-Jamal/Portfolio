@@ -189,6 +189,11 @@ function RoleCard({ role, onOpen }: { role: Role; onOpen?: Open }) {
       <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
         {role.summary}
       </p>
+      <ul className="text-muted-foreground mt-3 list-disc space-y-1 pl-4 text-xs leading-relaxed">
+        {role.notes.map((note) => (
+          <li key={note}>{note}</li>
+        ))}
+      </ul>
     </div>
   )
 
@@ -226,11 +231,9 @@ function ExperienceFile({ id }: { id: string }) {
       <h2 className="font-heading text-4xl font-light">{role.org}</h2>
       <p className="text-primary">{role.title}</p>
       <p className="max-w-xl text-base leading-7">{role.summary}</p>
-      <ul className="max-w-xl space-y-3 text-sm leading-relaxed">
+      <ul className="text-muted-foreground max-w-xl list-disc space-y-1.5 pl-4 text-xs leading-relaxed">
         {role.notes.map((note) => (
-          <li key={note} className="border-border border-l pl-4">
-            {note}
-          </li>
+          <li key={note}>{note}</li>
         ))}
       </ul>
     </Buffer>
@@ -305,6 +308,11 @@ function ProjectRow({ project, onOpen }: { project: Project; onOpen?: Open }) {
             <p className="text-muted-foreground text-sm leading-relaxed">
               {project.summary}
             </p>
+            <ul className="text-muted-foreground list-disc space-y-1 pl-4 text-xs leading-relaxed">
+              {project.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
             <ul className="mt-auto flex flex-wrap gap-2 pt-2">
               {project.stack.map((item) => (
                 <li
@@ -387,39 +395,45 @@ function NowView() {
     <Buffer>
       <SectionLabel>Lately</SectionLabel>
       <h2 className="font-heading text-4xl font-light">What is on the desk</h2>
-      <ul className="max-w-xl space-y-5">
+      <ol className="max-w-xl">
         {now.map((entry) => (
-          <li key={entry.when} className="grid grid-cols-[3.5rem_1fr] gap-4">
-            <span className="text-primary text-sm">{entry.when}</span>
-            <span className="text-sm leading-relaxed">{entry.text}</span>
+          <li key={entry.when} className="grid grid-cols-[3.25rem_1fr] gap-4">
+            <div className="pt-5 text-right">
+              <p className="text-primary text-sm">{entry.when}</p>
+            </div>
+            <article className="border-border relative border-l py-5 pl-6">
+              <span className="bg-primary absolute top-6 -left-1.25 size-2 rounded-full" />
+              <p className="font-heading text-xl font-light leading-snug">{entry.text}</p>
+            </article>
           </li>
         ))}
-      </ul>
+      </ol>
     </Buffer>
   )
 }
 
 function AchievementsView() {
   return (
-    <Buffer wide>
+    <Buffer>
       <SectionLabel>Achievements</SectionLabel>
       <h2 className="font-heading text-4xl font-light">Competition highlights</h2>
-      <AnimatedList delay={350} className="items-stretch">
+      <ol className="max-w-xl">
         {achievements.map((achievement) => (
-          <article
-            key={achievement.id}
-            className="border-border bg-card w-full rounded-2xl border px-5 py-5"
-          >
-            <div className="flex items-baseline justify-between gap-3">
-              <h3 className="font-heading text-xl font-light">{achievement.title}</h3>
-              <p className="text-muted-foreground shrink-0 text-xs">{achievement.year}</p>
+          <li key={achievement.id} className="grid grid-cols-[3.25rem_1fr] gap-4">
+            <div className="pt-5 text-right">
+              <p className="text-primary text-sm">{achievement.year}</p>
             </div>
-            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
-              {achievement.detail}
-            </p>
-          </article>
+            <article className="border-border relative border-l py-5 pl-6">
+              <span className="bg-primary absolute top-6 -left-1.25 size-2 rounded-full" />
+              <p className="text-primary text-xs tracking-wide">{achievement.place} prize</p>
+              <h3 className="font-heading mt-1 text-2xl font-light">{achievement.title}</h3>
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                {achievement.detail}
+              </p>
+            </article>
+          </li>
         ))}
-      </AnimatedList>
+      </ol>
     </Buffer>
   )
 }
