@@ -1,3 +1,7 @@
+function lightTheme() {
+    return !document.documentElement.classList.contains("dark")
+}
+
 function overlaps(
     ball: Ball,
     rect: { x: number; y: number; width: number; height: number },
@@ -39,14 +43,16 @@ export class Squares {
 
     draw(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement): void {
         this.layout(canvas)
+        const cream = lightTheme() ? "#5c3d2e" : "#eaddca"
+        const gold = lightTheme() ? "#8d5a32" : "#e1c16e"
         for (const brick of this.bricks) {
             if (!brick.alive) continue
             const row = Math.floor(brick.id / this.columns)
             const col = brick.id % this.columns
             const switchRow = row % 2 === 1
             const evenColumn = col % 2 === 1
-            if (switchRow) ctx.fillStyle = evenColumn ? "#eaddca" : "#e1c16e"
-            else ctx.fillStyle = evenColumn ? "#e1c16e" : "#eaddca"
+            if (switchRow) ctx.fillStyle = evenColumn ? cream : gold
+            else ctx.fillStyle = evenColumn ? gold : cream
             ctx.fillRect(brick.x, brick.y, this.width, this.height)
         }
     }
@@ -86,7 +92,7 @@ export class Ball {
     draw(ctx: CanvasRenderingContext2D): void {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = "#F0E0D1";
+        ctx.fillStyle = lightTheme() ? "#3f2a1d" : "#F0E0D1";
         ctx.fill();
     }
 
