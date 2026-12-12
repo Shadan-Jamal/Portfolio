@@ -147,9 +147,8 @@ export const skills = {
 }
 
 export const now = [
-  { when: "Nov", text: "Shaping this portfolio, and leaving room for the real story." },
-  { when: "Oct", text: "Sketching a calmer way to plan the week in Orbit Desk." },
-  { when: "Aug", text: "Collecting references from old print and quiet interfaces." },
+  { when: "Nov", text: "Working." },
+  { when: "Oct", text: "Building and Shipping Snippd." },
 ]
 
 export type Achievement = {
